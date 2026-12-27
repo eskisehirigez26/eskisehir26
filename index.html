@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="surum" content="20261227-2237">
+<meta name="surum" content="20261227-2307">
 <title>ESKİŞEHİR 26 — Açık Dünya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,900;1,900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
@@ -715,7 +715,7 @@ async function buildWorld(progress){
      if(ar>150)for(let i=0;i<Math.min(6,ar/220);i++){const s=(hash(seed*1e4,i)-.5)*obb.l*.6,t=(hash(seed*1e4,i+50)-.5)*obb.w*.6,x=obb.cx+s*ux-t*uz,z=obb.cz+s*uz+t*ux;if(inPoly(p,x,z))put(hash(i,seed*999)<.5?'ac':'heater',x,top-.45,z,Math.atan2(uz,-ux));}}}
   if(style===9)odpCumba(p,base,h,seed);
   // balkonlar
-  if(apt&&h>5.5){const ad=tp%5===1?'balkonK':tp%5===2&&!LITE?'balkonR':'balcony';for(let i=0;i<p.length;i++){const B=BK[i];if(!B)continue;const a=p[i],b=p[(i+1)%p.length],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),n=Math.floor(L/ara),w=L/n,step=B===6?n-1:B<3?2:3,s0=B===6?0:B<3?B-1:B-3;for(let k=s0;k<n;k+=step)for(let f=1;f<Math.floor(h/3);f++){const t=(k+.5)*w/L;put(ad,a[0]+dx*t,base+f*3,a[1]+dz*t,Math.atan2(dz,-dx),Math.min(w*.92,3),1,1,seed<.3?0xd8d8d8:seed<.6?0x9aa0a6:0xc9b9a0);if(hash(k*7+f,seed*1e4)<.22)put('dish',a[0]+dx*t+dz/L*1.2,base+f*3+1,a[1]+dz*t-dx/L*1.2,Math.atan2(dz,-dx));}}}
+  if(apt&&h>5.5){const ad=tp%5===1?'balkonK':tp%5===2&&!LITE?'balkonR':'balcony';for(let i=0;i<p.length;i++){const B=BK[i];if(!B)continue;const a=p[i],b=p[(i+1)%p.length],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),n=Math.floor(L/ara),w=L/n,step=B===6?n-1:B<3?2:3,s0=B===6?0:B<3?B-1:B-3;for(let k=s0;k<n;k+=step)for(let f=1;f<Math.floor(h/3);f++){const t=(k+.5)*w/L;put(ad,a[0]+dx*t,base+f*3,a[1]+dz*t,Math.atan2(dz,-dx),Math.min(w*.92,3),1,1,o.balk||(seed<.3?0xd8d8d8:seed<.6?0x9aa0a6:0xc9b9a0));if(hash(k*7+f,seed*1e4)<.22)put('dish',a[0]+dx*t+dz/L*1.2,base+f*3+1,a[1]+dz*t-dx/L*1.2,Math.atan2(dz,-dx));}}}
   const bd={p,c,base,h,top,style,obb,name:o.name||'',ar,duz:!!o.duz};World.buildings.push(bd);return bd;}
  World.building=building;
  let bi=0;const KAMU=[0xdcd3c2,0xc9a88a,0xe4dfd6,0xb98d74].map(C),HAL=[0xb9bdbf,0xc9c4b6,0x9fa9b0,0xd6d2c8].map(C);
@@ -745,8 +745,8 @@ async function buildWorld(progress){
   else if(fl>=3)st=s2<.42?0:1;else st=ar>500?2:5;
   if(c[0]>8280&&c[0]<8950&&c[1]<360&&c[1]>90){if(ar>400&&Math.hypot(c[0]-8330,c[1]-130)<50){st=2;fl=7;o.roof='flat';o.col=C(0xdfe3e6);}else if(/Kongre/.test(nm)){st=2;fl=3;o.roof='flat';o.col=C(0xd9dee2);}}
    if(c[0]<250&&c[0]>-1500&&c[1]>150&&c[1]<1150&&(occ(c[0],c[1])&4)&&st<2&&ar>300){st=2;o.roof=ar>900?'flat':undefined;o.col=C(0xc48e70);}
-  const kur=k==='mosque'&&p.length===8&&Math.hypot(c[0]-KUR.x,c[1]-KUR.z)<9,med=Math.hypot(c[0]-2999,c[1]+815)<4;const val=nm==='Eskişehir Valiliği'&&p.length===8,hlr=nm==='Haller Gençlik Merkezi'&&p.length===4;if(val){st=2;fl=3;o.roof='flat';o.col=C(0xb7a684);}if(hlr){o.roof='none';o.yok=1;fl=2;}const bv=bulvarEv(c);if(bv){st=bv[2];fl=bv[3];o.col=C(bv[4]);if(bv[5]>1)o.roof='flat';}if(med){st=6;fl=1.45;o.roof='flat';o.col=C(0xd8c7a2);}
-  fillPoly(p,2);const B=building(kur?[p[3],p[4],p[5],p[6]]:p,fl*3+(st===2?.8:.35)+(kur?1:0),st,o);b.B=B;if(bv)B.bulvar=bv;if(kur)B.ozel=1;if(val){B.valilik=1;B.style=8;}if(hlr)B.haller=1;if(med)B.medrese=1;if(k==='mosque')(World.special.mosques??=[]).push(B);if(nm==='Migros'&&ar>2000&&c[0]<2400&&c[1]>-1960)World.special.migros=B;if(++bi%900===0)await progress(.2+bi/YL.length*.24,'Binalar yükseliyor');}
+  const kur=k==='mosque'&&p.length===8&&Math.hypot(c[0]-KUR.x,c[1]-KUR.z)<9,med=Math.hypot(c[0]-2999,c[1]+815)<4;const val=nm==='Eskişehir Valiliği'&&p.length===8,hlr=nm==='Haller Gençlik Merkezi'&&p.length===4;if(val){st=2;fl=3;o.roof='flat';o.col=C(0xb7a684);}if(hlr){o.roof='none';o.yok=1;fl=2;}const bv=bulvarEv(c);if(bv){st=bv[2];fl=bv[3];o.col=C(bv[4]);if(bv[5]>1)o.roof='flat';if(bv[5]===10)o.balk=0xad6a52;if(bv[5]===11)o.balk=0x8c4a4c;}if(med){st=6;fl=1.45;o.roof='flat';o.col=C(0xd8c7a2);}
+  fillPoly(p,2);const B=building(kur?[p[3],p[4],p[5],p[6]]:p,fl*3+(st===2?.8:.35)+(kur?1:0),st,o);b.B=B;if(bv){B.bulvar=bv;if(bv[5]>19)B.style=8;}if(kur)B.ozel=1;if(val){B.valilik=1;B.style=8;}if(hlr)B.haller=1;if(med)B.medrese=1;if(k==='mosque')(World.special.mosques??=[]).push(B);if(nm==='Migros'&&ar>2000&&c[0]<2400&&c[1]>-1960)World.special.migros=B;if(++bi%900===0)await progress(.2+bi/YL.length*.24,'Binalar yükseliyor');}
  for(const s of IST){s.renk=/shell/i.test(s.ad)?[0xf2c200,0xc4161c]:/petrol ofisi/i.test(s.ad)?[0xc8102e,0xffffff]:/total/i.test(s.ad)?[0xd8262c,0xffffff]:[0x1c5fa8,0xffffff];s.top=sundurma(s.P,5.3,chunk(s.x,s.z),C(s.renk[0]),.85);s.B=s.m.B;}
  World.fillN=0;await progress(.45,'Mahalleler doluyor');
 
@@ -900,7 +900,7 @@ function landmarks(IST){
   add(new THREE.Mesh(satoParca(),stone),x,y-.2,z,0);const hw=20,hd=13;[[-hw,-hd,hw,-hd],[hw,-hd,hw,hd],[hw,hd,-hw,hd],[-hw,hd,-hw,-hd]].forEach(q=>addWall(x+q[0],z+q[1],x+q[2],z+q[3],y+30));
   add(textBoard('MASAL ŞATOSU',9,1.3,'#3a2050','#ffd977'),x,y+7.4,z+13.5);addDoor('castle','Masal Şatosu',x,z+15,0,{col:0xc070ff});for(const c of['rgba(190,110,255,.8)','rgba(255,120,190,.5)'])World.glow(x,z+8,48,c);World.special.castle={x,z,y};}
  // Camiler
- for(const m of World.special.mosques||[]){if(m.ozel)continue;const o=m.obb,r=Math.min(o.l,o.w)*.36,L=[{g:new THREE.SphereGeometry(r,32,16,0,TAU,0,PI/2),c:0x6f8a92,m:TR(0,m.h+r*.28,0)},cyl(r*1.02,r*1.05,r*.34,0,m.h+r*.12,0,0xddd4c2,32),cyl(.05,.05,1.6,0,m.h+r*1.28+.6,0,0xd9b24a,6)];for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])L.push({g:new THREE.SphereGeometry(r*.34,18,9,0,TAU,0,PI/2),c:0x6f8a92,m:TR(a*o.l*.36,m.h-.2,b*o.w*.36)});
+ for(const m of World.special.mosques||[]){if(m.ozel||m.bulvar)continue;const o=m.obb,r=Math.min(o.l,o.w)*.36,L=[{g:new THREE.SphereGeometry(r,32,16,0,TAU,0,PI/2),c:0x6f8a92,m:TR(0,m.h+r*.28,0)},cyl(r*1.02,r*1.05,r*.34,0,m.h+r*.12,0,0xddd4c2,32),cyl(.05,.05,1.6,0,m.h+r*1.28+.6,0,0xd9b24a,6)];for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])L.push({g:new THREE.SphereGeometry(r*.34,18,9,0,TAU,0,PI/2),c:0x6f8a92,m:TR(a*o.l*.36,m.h-.2,b*o.w*.36)});
   const mh=22+Math.min(16,m.ar*.02);const mi=(a,b)=>L.push(cyl(.85,.95,mh,a,mh/2,b,0xe9e2d4,16),cyl(1.5,1,.9,a,mh*.72,b,0xd8cfbd,16),cyl(1.5,1.5,.7,a,mh*.72+.8,b,0xe9e2d4,16),cyl(.02,1,5,a,mh+2.5,b,0x5f7880,16),cyl(.04,.04,1.4,a,mh+5.5,b,0xd9b24a,6),box(3,mh*.13+9,3,a,mh*.065-4.5,b,0xe0d8c8));mi(o.l*.5+1.2,-o.w*.5-1);if(m.ar>450)mi(-o.l*.5-1.2,-o.w*.5-1);
   add(new THREE.Mesh(merge(L),vM),o.cx,m.base,o.cz,Math.atan2(-o.uz,o.ux));World.glow(o.cx,o.cz,34,'rgba(150,230,190,.45)');}
  // Kampüs girişi
@@ -1996,6 +1996,7 @@ function yolTemizle(L){const S=30,G=new Map(),rap={cek:0,kay:0,kuc:0,sil:0,kal:0
 function yapiListesi(){
  const L=MAP.buildings.map(b=>({k:b[0],fl:b[1],n:b[2]<0?'':MAP.names[b[2]],p:dec(b[3])})),ms=typeof YAPI==='undefined'?[]:YAPI;
  for(const a of ms)L.push({k:'',fl:0,n:'',p:dec(a),ms:1});
+ L.push({k:'hospital',fl:5,n:'',p:kalpHast()});
  const AL=AREAS.filter(a=>/^(university|school|kindergarten|hospital|clinic|military|industrial|water|pitch|swimming_pool|stadium)$/.test(a.k)&&a.p.length>3).map(a=>{let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const q of a.p){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[1]);z1=Math.max(z1,q[1]);}return{k:a.k,p:a.p,x0,x1,z0,z1,s:Math.abs(polyArea(a.p))};}).sort((a,b)=>a.s-b.s);
  const out=[];for(const b of L){b.ar=Math.abs(polyArea(b.p));if(b.ar<6||b.k==='underground')continue;b.c=centroid(b.p);b.al='';for(const a of AL)if(b.c[0]>=a.x0&&b.c[0]<=a.x1&&b.c[1]>=a.z0&&b.c[1]<=a.z1&&inPoly(a.p,b.c[0],b.c[1])){b.al=a.k;break;}if(b.ms&&/water|pitch|swim/.test(b.al))continue;out.push(b);}
  yolTemizle(out);
@@ -2259,8 +2260,8 @@ function hallerKur(add){const B=World.buildings.find(b=>b.haller);if(!B)return;c
  const v=26.2;add(textBoard('HALLER GENÇLİK MERKEZİ',11,1.1,'#2b1a12','#f1d9a6'),ox-.3*ux-v*uz,y+6.6,oz-.3*uz+v*ux,Math.atan2(-ux,-uz));}
 // ───────── ATATÜRK BULVARI ─────────
 // Mapillary karelerine (semi/HERE 2018, kubikanber 2019, unen/TomTom 2025; CC BY-SA) bakılarak: kat, renk, cephe düzeni. [x,z,biçim,kat,renk,ek]
-function bulvarEv(c){for(const q of[[2619,-1063,9,3,0xe0b48c,1],[2652,-1071,9,2,0xe6bd7c,1],[2670,-1070,9,3,0xebbf74,1],[2726,-1063,9,3,0xdfb681],[2752,-1068,9,2,0xead0a0],[2537,-1066,9,2,0xe9dcc4],[2555,-1069,9,2,0xb9604c],[2575,-1072,9,2,0xeedcb8],[2598,-1070,9,3,0xeae2d2],[2776,-1052,1,3,0x8f5c4a],[2839,-1108,2,2,0xdcb878,2],[2515,-1139,0,6,0xd5d3cb],[2309,-1106,0,8,0x8d6f5c,3],[2352,-1114,0,9,0xcfc3ae,3],[2372,-1053,0,9,0x92807a,4],[2251,-1048,0,8,0xd9c9ae,4]])if(Math.hypot(c[0]-q[0],c[1]-q[1])<3)return q;}
-function bulvarKur(add){const L=[],S=[],D=0x2d2522;for(const b of World.buildings){const q=b.bulvar;if(!q||!q[5])continue;const p=b.p,y=b.base;
+function bulvarEv(c){for(const q of[[2619,-1063,9,3,0xe0b48c,1],[2652,-1071,9,2,0xe6bd7c,1],[2670,-1070,9,3,0xebbf74,1],[2726,-1063,9,3,0xdfb681],[2752,-1068,9,2,0xead0a0],[2537,-1066,9,2,0xe9dcc4],[2555,-1069,9,2,0xb9604c],[2575,-1072,9,2,0xeedcb8],[2598,-1070,9,3,0xeae2d2],[2776,-1052,1,3,0x8f5c4a],[2839,-1108,2,2,0xdcb878,2],[2515,-1139,0,6,0xd5d3cb],[2309,-1106,0,8,0x8d6f5c,3],[2352,-1114,0,9,0xcfc3ae,3],[2372,-1053,0,9,0x92807a,4],[2251,-1048,0,8,0xd9c9ae,4],...kampusEv()])if(Math.hypot(c[0]-q[0],c[1]-q[1])<3)return q;}
+function bulvarKur(add){const L=[],S=[],D=0x2d2522;for(const b of World.buildings){const q=b.bulvar;if(!q||!q[5]||q[5]>9)continue;const p=b.p,y=b.base;
  if(q[5]===2){const o=b.obb,R=[];kirmaCati(R,-o.l/2,o.l/2,-o.w/2,o.w/2,0,3.4,0x8c4634,.9);const M=TR(o.cx,b.top,o.cz,0,Math.atan2(-o.uz,o.ux));for(const r of R){r.m=r.m?M.clone().multiply(r.m):M.clone();L.push(r);}continue;}
  // bulvara bakan uzun kenarlar (yol yönü: güney sırası için -z, kuzey sırası için +z)
  const s=b.c[1]>-1090?-1:1;for(let i=0;i<p.length;i++){let A=p[i],B=p[(i+1)%p.length];let dx=B[0]-A[0],dz=B[1]-A[1];const l=Math.hypot(dx,dz);if(l<5)continue;let nx=dz/l,nz=-dx/l;if(polyArea(p)<0){nx=-nx;nz=-nz;}if(nz*s<.75)continue;
@@ -2274,6 +2275,64 @@ function bulvarKur(add){const L=[],S=[],D=0x2d2522;for(const b of World.building
    for(let k=0;k<n;k++){const u=-l/2+(k+.5)*w;for(const o of[-.5,.5])P(.55,b.h-3.4,.2,u+o*(w-.6),y+3.3+(b.h-3.4)/2,.06,R[k%3]);P(w-.1,.22,.5,u,b.top-.2,.2,R[(k+1)%3]);for(let j=0;j<3;j++){const v=u+(j-1)*w/3;P(w/3-.35,2.3,.12,v,y+1.35,.08,0x26313a);P(w/3-.3,.62,.26,v,y+2.85,.14,T[(k*3+j)%5]);}}}}}
  if(L.length)add(new THREE.Mesh(merge(L),mStd({vertexColors:true,roughness:.82},{key:'det'})),0,0,0);
  if(S.length)add(new THREE.Mesh(merge(S),mStd({vertexColors:true,roughness:.85},{key:'stone',color:`{float r=floor(vWP.y/.55);vec2 q=vec2((vWP.x+vWP.z)/1.1+r*.5,vWP.y/.55);vec2 f=abs(fract(q)-.5);diffuseColor.rgb*=mix(.68,1.,smoothstep(.5,.44,max(f.x,f.y)))*mix(.82,1.15,h12(floor(q)));}`})),0,0,0);}
+// ==== 17d-kampus.js
+// ───────── BAŞLANGIÇ SOKAĞI + ESOGÜ ─────────
+// Bakılan fotoğraflar (kopyalanmadı): Gençlik Bulvarı, Mapillary (kubikanber, CC BY-SA); Mühendislik-Mimarlık Fakültesi ve Dekanlık (Emin Başar Özdemir, CC BY 3.0); Spor Salonu (Buhot, CC BY-SA 3.0); hastane, cami, ilahiyat ve sarı fakülte: Mapillary, CC BY-SA. Yalnız function bildirimi.
+// satırlar: [x,z,biçim,kat,renk,ek]  10 = kiremit balkonlu apartman, 11 = bordo balkonlu, 20 = fakülte bloğu, 21 = dekanlık, 22 = spor salonu
+function kampusEv(){return[[315,365,1,8,0xe9dcc3,10],[302,341,1,8,0xe6d6ba,10],[287,316,1,8,0xeee4d0,10],[337,399,1,7,0xe2c4b0,11],
+ [-1358,745,3,4,0xe8d8b0,20],[-1278,752,3,4,0xe8d8b0,20],[-1315,836,3,4,0xe8d8b0,20],[-1315,623,3,5,0xe8d8b0,20],[-1462,679,3,4,0xe8d8b0,20],[-1427,810,3,4,0xe8d8b0,20],[-1426,786,3,4,0xe8d8b0,20],[-1428,835,3,4,0xe8d8b0,20],
+ [-1200,656,3,6,0xe3d8b8,21],[-923,580,3,3.4,0xe8bb45,22],
+ [...centroid(kalpHast()),3,5,0xe9dfc8,23],[-358,330,3,4,0xdcb765,24],[-354,391,3,4,0xdcb765,24],[-322,350,3,4,0xdcb765,24],[-385,231,3,4,0xd9a89c,25],[-480,231,6,2,0xefebe2,26]];}
+// Kalp ve Göğüs Hastanesi: oyunun haritasında yoktu, yeri açık haritadan (OSM)
+function kalpHast(){return[[-221.4,393.7],[-255,429.1],[-210.8,475.1],[-202.1,465.4],[-212.7,454.4],[-187.8,429.5]];}
+// kenar üstünde çalışma takımı: u = kenar boyunca (orta 0), v = yükseklik, o = duvardan dışarı
+function cepheler(b,f){const p=b.p,t=polyArea(p)<0?-1:1;for(let i=0;i<p.length;i++){const A=p[i],B=p[(i+1)%p.length],dx=B[0]-A[0],dz=B[1]-A[1],l=Math.hypot(dx,dz);if(l<.6)continue;const nx=dz/l*t,nz=-dx/l*t,ry=Math.atan2(-dz,dx),mx=(A[0]+B[0])/2,mz=(A[1]+B[1])/2;
+  f({i,l,nx,nz,A,B,mx,mz,P:(L,w,h,d,u,v,o,c)=>L.push(box(w,h,d,mx+dx/l*u+nx*o,v,mz+dz/l*u+nz*o,c,0,ry,0))});}}
+function kampusKur(add){const det=mStd({vertexColors:true,roughness:.8},{key:'det'}),koy=(L,b,r)=>{if(!L.length)return;const m=add(new THREE.Mesh(merge(L.map(q=>({g:q.g,c:q.c,m:TR(-b.c[0],0,-b.c[1]).multiply(q.m||new THREE.Matrix4())}))),det),b.c[0],0,b.c[1]);if(m&&m.isObject3D)LOD.push({m,x:b.c[0],z:b.c[1],r});};
+ const G=0x22303a,W=0xf2f1ec,BL=0xa3b1c2,BJ=0xe8d8b0,KI=0x96523e;
+ for(const b of World.buildings){const q=b.bulvar;if(!q||!(q[5]>9))continue;const L=[],y=b.base,T=b.top,H=b.h,ek=q[5];
+  if(ek<20){const R=ek===10?0xad6a52:0x8c4a4c,n=LITE?8:16;cepheler(b,s=>{if(s.nx>-.6||s.l<9)return; // Gençlik Bulvarı cephesi (batı)
+    s.P(L,s.l,3.05,.5,0,y+1.5,.2,0x1c1d20);s.P(L,s.l+.4,.16,2.4,0,y+3.15,1.2,0x141517);for(let k=0,N=Math.floor(s.l/3.4);k<N;k++){const u=(k-(N-1)/2)*3.4;s.P(L,2.7,2.2,.12,u,y+1.35,.47,0x37454c);for(const o of[-1.35,0,1.35])s.P(L,.09,2.3,.16,u+o,y+1.35,.5,0xb3231f);}
+    s.P(L,s.l+.5,.45,.7,0,T-.1,.2,0x6d5647);
+    for(const C of[s.A,s.B])for(let f=1;f<Math.floor(H/3);f++){const Y=y+f*3;L.push(cyl(1.75,1.75,.18,C[0],Y,C[1],0xd8cdb8,n),cyl(1.72,1.72,.8,C[0],Y+.5,C[1],R,n),cyl(1.78,1.78,.1,C[0],Y+.94,C[1],W,n));if(f&1)L.push(cyl(1.6,1.6,1.65,C[0],Y+1.8,C[1],0x5e6c72,n));}});}
+  else if(ek===20){const kat=q[3],adim=LITE?4.4:3.6,kh=H/kat;cepheler(b,s=>{s.P(L,s.l+.5,.35,1.1,0,T+.12,.3,KI);if(s.l<13)return; // kısa ve yan duvarlar fotoğraftaki gibi penceresiz
+    const w=s.l-2.4,N=Math.max(2,Math.round(w/adim)),a=w/N;s.P(L,w,H-1.1,.08,0,y+(H-1.1)/2+.3,.05,G);
+    for(let k=0;k<N;k++){const u=-w/2+(k+.5)*a;for(const o of LITE?[0]:[-a*.22,a*.22])s.P(L,.1,H-1.1,.1,u+o,y+(H-1.1)/2+.3,.07,W);}
+    for(let f=1;f<=kat;f++){s.P(L,w,f===kat?.75:1.35,.14,0,y+f*kh-(f===kat?.35:.15),.1,BJ);if(!LITE){s.P(L,w,.08,.16,0,y+f*kh+(f===kat?-.76:.56),.1,W);if(f<kat)s.P(L,w,.08,.16,0,y+f*kh-.86,.1,W);}}
+    s.P(L,w,.5,.16,0,y+.2,.1,0x9a927e);for(let k=0;k<=N;k++)s.P(L,.42,H-.3,.42,-w/2+k*a,y+(H-.3)/2,.2,BL);});}
+  else if(ek===21){const x0=-1221.5,x1=-1178.9,z0=646.9,z1=662.2,zm=(z0+z1)/2,M=0xa9706e,kh=H/6;
+   for(const[x,s]of[[x0,-1],[x1,1]]){L.push(box(6.4,H+2.6,z1-z0+1.6,x-s*2.6,y+(H+2.6)/2,zm,M),box(6.8,.3,z1-z0+2,x-s*2.6,y+H+2.7,zm,0x6b4442),box(1.7,H+1.6,z1-z0+2.2,x-s*6.6,y+(H+1.6)/2,zm,0xd3bd8c));
+    for(let f=0;f<6;f++)for(const z of[-3.4,3.4])for(const o of[-.55,.55])L.push(box(.14,.85,.8,x+s*.62,y+f*kh+1.9,zm+z+o,W),box(.2,.65,.6,x+s*.62,y+f*kh+1.9,zm+z+o,G));}
+   for(const[z,s]of[[z0,-1],[z1,1]]){const w=27.6,xm=(x0+x1)/2;L.push(box(w,H-.8,.1,xm,y+(H-.8)/2,z+s*.05,G));for(let f=1;f<=6;f++)L.push(box(w,f===6?.9:1.45,.16,xm,y+f*kh-(f===6?.4:.1),z+s*.12,0xe3d8b8));
+    for(let k=0;k<=16;k++)L.push(box(.1,H-.8,.12,xm-w/2+k*w/16,y+(H-.8)/2,z+s*.1,W));for(const u of[-9.2,-3.05,3.05,9.2])L.push(box(.8,H+.2,.6,xm+u,y+(H+.2)/2,z+s*.3,0x845048));
+    L.push(box(w+1,.4,1.3,xm,T+.15,z+s*.4,0x6b3a34));if(s<0)L.push(box(9,.35,3.4,xm,y+3.3,z-1.9,0x3a4c78),box(.4,3.3,.4,xm-4,y+1.6,z-3.2,W),box(.4,3.3,.4,xm+4,y+1.6,z-3.2,W),box(3.4,2.6,.3,xm,y+1.3,z-.35,0x1d2a33));}}
+  else if(ek===23){const kat=5,kh=H/kat,TQ=0x7c9a98,KR=0xefe6d2;cepheler(b,s=>{s.P(L,s.l+1.6,.5,1.6,0,T+.1,.5,KR);if(s.l<14)return;
+    if(s.nz<-.4&&s.nx>.4){ // krem uç duvar: küçük pencereler, köşeye yakın üç yuvarlak pencere
+     const w=s.l*.55,u0=-s.l/2+2+w/2,N=7;for(let f=0;f<kat;f++)for(let i=0;i<N;i++)s.P(L,w/N-.7,1.7,.12,u0+(i-(N-1)/2)*w/N,y+f*kh+1.9,.05,0x37545a);
+     for(let f=1;f<4;f++){const u=s.l/2-6,dx=(s.B[0]-s.A[0])/s.l,dz=(s.B[1]-s.A[1])/s.l;L.push(cyl(.95,.95,.2,s.mx+dx*u+s.nx*.08,y+f*kh+2,s.mz+dz*u+s.nz*.08,0x2c3c42,14,PI/2,0,-Math.atan2(s.nx,s.nz)));}
+     add(textBoard('KALP VE GÖĞÜS HASTANESİ',19,1.5,'#efe6d2','#8c2f2c'),s.mx+s.nx*.3+(s.B[0]-s.A[0])/s.l*(s.l/2-10.5),T-1.3,s.mz+s.nz*.3+(s.B[1]-s.A[1])/s.l*(s.l/2-10.5),Math.atan2(s.nx,s.nz));}
+    else{const w=s.l-3,N=Math.round(w/(LITE?5.4:3.6)),a=w/N;s.P(L,w,H-2.6,.1,0,y+(H-2.6)/2+.4,.06,TQ);for(let f=0;f<kat;f++)s.P(L,w,.9,.14,0,y+f*kh+.55,.1,f?0x627f7e:KR);
+     for(let i=0;i<=N;i++)s.P(L,i%3?.12:.6,H-2.2,i%3?.16:.5,-w/2+i*a,y+(H-2.2)/2,i%3?.12:.25,i%3?0xdfe6e2:KR);}});}
+  else if(ek===24){const kat=4,kh=H/kat;cepheler(b,s=>{s.P(L,s.l+.3,.9,.5,0,T-.3,.1,0xa8765f);if(s.l<9)return;const w=s.l-1.2,N=Math.max(2,Math.round(w/(LITE?5.2:3.9))),a=w/N;
+    for(let i=0;i<N;i++){const u=-w/2+(i+.5)*a;s.P(L,a*.5,H-1.2,.08,u,y+(H-1.2)/2,.04,i&1?0xd08b52:0xe6c56c);for(let f=0;f<kat;f++){s.P(L,1.75,1.75,.1,u,y+f*kh+1.95,.08,W);s.P(L,1.5,1.5,.1,u,y+f*kh+1.95,.11,0x7f8b95);}}
+    for(let i=0;i<=N;i++)s.P(L,.5,H-.6,.5,-w/2+i*a,y+(H-.6)/2,.2,0xd9cdb0);});}
+  else if(ek===25){const kat=4,kh=H/kat,KR=0xefe8dc;cepheler(b,s=>{s.P(L,s.l+.4,.5,.6,0,T-.1,.15,0xe9d6cc);if(s.l<8)return;const N=Math.max(2,Math.floor(s.l/3.4)),a=s.l/N;for(let f=0;f<kat;f++)for(let i=0;i<N;i++){const u=-s.l/2+(i+.5)*a;s.P(L,2.1,1.7,.1,u,y+f*kh+1.95,.04,W);s.P(L,1.85,1.45,.1,u,y+f*kh+1.95,.07,0x46555f);}});
+   // güney girişi: iki sütun üstünde krem kutu, uzun camlar
+   const x=-385,z=253,h1=6.6,h2=H+1.4;L.push(box(17,h2-h1,6,x,y+(h1+h2)/2,z+1.6,KR));for(const u of[-6.4,6.4])L.push(box(1.1,h1+.2,1.1,x+u,y+h1/2,z+3.6,0xd8bf94));for(const u of[-4.6,0,4.6])L.push(box(3,4.4,.16,x+u,y+(h1+h2)/2+.2,z+4.62,0x5f7f8f),box(.12,4.4,.2,x+u,y+(h1+h2)/2+.2,z+4.66,W));L.push(box(9,4.2,.2,x,y+2.1,z+.12,0x31424b));
+   add(textBoard('İLAHİYAT FAKÜLTESİ',11,.95,'#efe8dc','#7a2a28'),x,y+h1+.75,z+4.72,0);}
+  else if(ek===26){ // üniversite camisi: kurşun kubbe, dört yanda iç içe beyaz kemerler, tek minare
+   const o=b.obb,F=TR(o.cx,0,o.cz,0,Math.atan2(-o.uz,o.ux)),K=[],r=Math.min(o.l,o.w)*.47,n=LITE?24:40,yb=y+H-1;
+   K.push(cyl(r*1.01,r*1.04,1.8,0,yb+.9,0,0x3d5c66,n),{g:new THREE.SphereGeometry(r,n,LITE?10:16,0,TAU,0,PI/2),c:0x84898c,m:TR(0,yb+1.8,0)},cyl(r*1.05,r*1.05,.3,0,yb+1.9,0,W,n),cyl(.06,.06,2.2,0,yb+r+2.8,0,0xd9b24a,6));
+   for(let i=0;i<4;i++){const q=(i&1?o.l:o.w)/2,ry=i*PI/2,sx=Math.sin(ry),sz=Math.cos(ry);K.push({g:new THREE.CircleGeometry(r*.5,n/2,0,PI),c:0x35505a,m:TR(sx*(q+.15),y+.3,sz*(q+.15),0,ry)});for(let j=0;j<4;j++){const R=r*(.8-j*.1),d=q+2.1-j*.55;K.push({g:new THREE.TorusGeometry(R,.52,LITE?4:6,n/2,PI),c:W,m:TR(sx*d,y+.2,sz*d,0,ry)});}}
+   const mx=o.l/2+2.5,mz=-o.w/2-2,mh=30,B=0xefece4;K.push(box(3.4,7,3.4,mx,y+2,mz,B),cyl(1.05,1.25,mh,mx,y+mh/2,mz,B,14),cyl(1.9,1.2,1,mx,y+mh*.74,mz,0xe2ddd0,14),cyl(1.9,1.9,.8,mx,y+mh*.74+.9,mz,B,14),cyl(.03,1.2,8,mx,y+mh+4,mz,0x70767a,14),cyl(.05,.05,1.6,mx,y+mh+8.6,mz,0xd9b24a,6));
+   for(const a of K){a.m=F.clone().multiply(a.m||new THREE.Matrix4());L.push(a);}World.glow(o.cx,o.cz,34,'rgba(230,235,220,.4)');}
+  else{const N=0x34427a;cepheler(b,s=>{s.P(L,s.l+1.4,2.9,.9,0,T-1,.7,N);s.P(L,s.l+1.5,.18,1.1,0,T+.5,.7,0x4a5a96);if(s.l<9)return;const n=Math.floor(s.l/5.2);for(let k=0;k<n;k++){const u=(k-(n-1)/2)*5.2;if(k%3===1)s.P(L,2.9,5.2,.14,u,y+2.7,.06,0x2a3340);else s.P(L,1.5,1.8,.14,u,y+4.6,.06,0x2a3340);s.P(L,.5,H-2,.4,u+2.6,y+(H-2)/2,.15,0xd9a936);}
+     });add(textBoard('OSMANGAZİ ÜNİVERSİTESİ SPOR SALONU',24,2.1,'#34427a','#f2c33c'),-914.2,T-1,548.7,PI-.0244);}
+  koy(L,b,ek<20?420:1200);}
+ // fakülte bahçesindeki iki sekizgen havuz
+ const bos=(x,z,r)=>{for(let a=0;a<12;a++)for(const o of[.5,1.12])if(occ(x+Math.sin(a*TAU/12)*r*o,z+Math.cos(a*TAU/12)*r*o)&51)return 0;for(const q of World.trees)if(Math.abs(q.x-x)<r+1.6&&Math.hypot(q.x-x,q.z-z)<r+1.6)return 0;return 1;},h=[];
+ for(const r of[8.5,6])ara:for(let d=0;d<46;d+=1.5)for(let a=0;a<20;a++){const x=-1236+Math.sin(a*TAU/20)*d,z=696+Math.cos(a*TAU/20)*d;if(h.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]+r+1.6)||!bos(x,z,r))continue;h.push([x,z,r]);break ara;}
+ if(h.length){const L=[];for(const[x,z,r]of h){const y=Math.max(groundY(x-r,z),groundY(x+r,z),groundY(x,z-r),groundY(x,z+r));L.push(cyl(r+.55,r+.75,1.1,x,y-.2,z,0x6d6a66,8),cyl(r+.8,r+.8,.14,x,y+.38,z,0xa8705c,8),cyl(r,r,.06,x,y+.47,z,0x35b8c4,8));}add(new THREE.Mesh(merge(L),mStd({vertexColors:true,roughness:.35},{key:'det'})),0,0,0);}}
 // ==== 17-odunpazari.js
 // ───────── ODUNPAZARI: cumbalı evler, Arnavut kaldırımı, ahşap müze, sokak ayrıntıları ─────────
 // (yalnız function bildirimi: 02-world.js'ten çağrılıyor)
@@ -2289,7 +2348,7 @@ function odpCumba(p,base,h,seed){let k=0;const kat=Math.min(3,Math.floor(h/3));i
   const w=clamp(L*.46,2.4,4.4),col=odpRenk(hash(seed*1e4,77)).getHex();for(let f=1;f<kat;f++)put('cumba',mx,base+f*3,mz,Math.atan2(dz,-dx),w,1,1,col);k++;}}
 function odunpazariKur(add){
  const vM=mStd({vertexColors:true,roughness:.75},{key:'det'});
- ommKur(add);kursunluKur(add);valilikKur(add);hallerKur(add);bulvarKur(add); // 17b-kulliye.js
+ ommKur(add);kursunluKur(add);valilikKur(add);hallerKur(add);bulvarKur(add);kampusKur(add); // 17b-kulliye.js
  // sokak süsleri: çeşme, tezgâh, saksı; dar sokak kenarında boş yere
  const say={cesme:0,tezgah:0,saksi:0},G={cesme:merge([box(2.4,2.6,.7,0,1.3,0,0xd9cdb4),box(2.7,.25,.95,0,2.72,0,0xb9a886),box(1.1,1.5,.1,0,1.35,.36,0x8f826a),cyl(.05,.05,.3,0,1.2,.5,0xb8913a,8,PI/2),box(1.5,.5,.7,0,.25,.6,0xcabd9f),box(1.25,.05,.5,0,.5,.6,0x3f6f80)]),
   tezgah:merge([box(2.2,.08,1,0,.9,0,0x6b4226),...[-1,1].flatMap(s=>[box(.08,2.3,.08,s*1.02,1.15,.42,0x4a2c1a),box(.08,2.5,.08,s*1.02,1.25,-.42,0x4a2c1a)]),box(2.5,.05,1.5,0,2.45,.1,0xb8323a,.16),box(.5,.05,1.52,-.5,2.47,.1,0xf2ead8,.16),box(.5,.05,1.52,.5,2.47,.1,0xf2ead8,.16),...Array.from({length:9},(_,i)=>cyl(.03,.07,.24,-.9+i*.22,1.05,(i%2)*.3-.15,0xf6f0e2,7))]),
