@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="surum" content="20261227-1402">
+<meta name="surum" content="20261227-1405">
 <title>ESKİŞEHİR 26 — Açık Dünya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,900;1,900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
@@ -1812,13 +1812,13 @@ const Oyn={L:new Map(),sira:'p',fark:0,durum:'',
  once(s){const d=(this.simdi()-s)/60000;return d<60?Math.max(1,d|0)+' dk önce':d<1440?(d/60|0)+' saat önce':(d/1440|0)+' gün önce';},
  ciz(){if(!/^(oyn|srv|olay|para)$/.test(Admin.sek)||$('admin').classList.contains('hide'))return;{const x=document.activeElement;if(this.db&&x?.matches('#adI input,#adI select'))return;}const e=$('adI'),B=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`,f=x=>Math.round(x).toLocaleString('tr');
   if(!this.db){e.innerHTML=`<h3>Google ile giriş yap</h3>${this.giris?`<p>Bu sayfayı yalnızca sen kullanabilirsin. Firebase'de kullandığın Google hesabınla gir.</p><div class="row">${B('ogir','Google ile giriş yap','ana')}</div>`:''}<p role="status">${esc(this.durum)}</p>`;return;}
-  if(Admin.sek!=='oyn'){const y=e.scrollTop;e.innerHTML=this.bolum(Admin.sek);this.bagliAlan(e);e.scrollTop=y;return;}
+  if(Admin.sek!=='oyn'){const y=e.scrollTop,h=this.bolum(Admin.sek);if(h===this.sonH)return;e.innerHTML=this.sonH=h;this.bagliAlan(e);e.scrollTop=y;return;}
   const L=[...this.L.values()],n=L.length,gun=new Date(this.simdi());gun.setHours(0,0,0,0);const T=(k,q=L)=>q.reduce((a,b)=>a+b[k],0),C=L.filter(q=>this.canli(q)),say=t=>L.filter(q=>q.s>=t).length,K=(b,t)=>`<div><b>${b}</b><span>${t}</span></div>`,s=this.sira;
   const ar=this.ara.toLocaleLowerCase('tr'),R=(s==='c'?C:s==='b'?L.filter(q=>this.banli(q.id)):L).filter(q=>!ar||(this.ad(q)+' '+q.id.slice(0,5)).toLocaleLowerCase('tr').includes(ar)).sort((a,b)=>s==='t'?b.t-a.t:s==='s'?b.s-a.s:b.p-a.p).slice(0,50),y=e.scrollTop;
   e.innerHTML=`<h3>Şu an</h3><div class="kut">${K(f(C.length),'kişi oynuyor')+K(f(T('p',C))+' ₺','oynayanların parası')}</div><h3>Kaç kişi oynadı</h3><div class="kut">${K(f(say(+gun)),'bugün')+K(f(say(this.simdi()-6048e5)),'son 7 gün')+K(f(n),'tüm zamanlar')+K(f(L.filter(q=>q.i>=+gun).length),'bugün ilk kez')}</div>
    <h3>Genel</h3><div class="kut">${K(f(T('p'))+' ₺','toplam para')+K(f(n?T('p')/n:0)+' ₺','kişi başı para')+K(this.sure(T('t')),'toplam oynama')+K(this.sure(n?T('t')/n:0),'kişi başı süre')+K(f(T('g')),'biten görev')+K('%'+f(n?T('m')/n*100:0),'telefondan')}</div>
    <h3>Oyuncular</h3><p>Para vermek veya banlamak için oyuncunun adına dokun.</p><label>Ara<input data-ara maxlength="16" value="${esc(this.ara)}" placeholder="Takma ad veya numara"></label><div data-kart>${this.kart()}</div><div class="row">${[['p','En zengin'],['t','En çok oynayan'],['s','Son görülen'],['c','Şu an oynayan'],['b','Banlılar']].map(q=>B('osir:'+q[0],q[1],s===q[0]?'on':'')).join('')}</div>${R.length?`<div class="tb"><table><thead><tr><th>Oyuncu</th><th>Para</th><th>Süre</th><th>Görev</th><th>Lületaşı</th><th>Görüldü</th></tr></thead><tbody>${R.map(q=>`<tr><td>${this.btn('osec:'+q.id,esc(this.isim(q)),q.id===this.sec?'on':'')}${this.banli(q.id)?' · banlı':''}${q.m?' · tel':''}</td><td>${f(q.p)} ₺</td><td>${this.sure(q.t)}</td><td>${f(q.g)}</td><td>${f(q.k)}/20</td><td>${this.canli(q)?'<i>şu an</i>':this.once(q.s)}</td></tr>`).join('')}</tbody></table></div>`:'<p>Bu listede kimse yok.</p>'}<p>Sayılar cihaz sayısıdır. Paralar oyuncunun cihazından geldiği için kesin değildir. Admin olarak girdiğin oyunlar sayılmaz.</p>`;this.bagliAlan(e);e.scrollTop=y;}};
-setInterval(()=>{if(Oyn.db)Oyn.ciz();},5000);
+setInterval(()=>{if(Oyn.db&&!Panel.bas)Oyn.ciz();},5000);
 
 // ==== 13-yonet.js
 // ───────── TAKMA AD, HEDİYE PARA, BAN ─────────
@@ -1854,7 +1854,7 @@ Yon.basla();
 
 // ── Panel: Oyuncular sekmesindeki para, ban ve takma ad düğmeleri
 Object.assign(Oyn,{Y:{},H:{},sec:null,ara:'',not:'',onay:'',dy:null,sb:null,fm:{sm:'',st:'',dm:'',ds:'10',hm:'',ht:'',pm:'',bs:'7',bn:''},
- dinle(D,db){const er=()=>{this.not='Para ve ban için Firebase kuralları henüz güncellenmemiş.';this.ciz();};D.onValue(D.ref(db,'y'),s=>{this.Y=s.val()||{};this.ciz();},er);D.onValue(D.ref(db,'duyuru'),s=>{this.dy=s.val();this.ciz();},er);D.onValue(D.ref(db,'sabit'),s=>{this.sb=s.val();this.ciz();},er);D.onValue(D.ref(db,'hediye'),s=>{this.H=s.val()||{};this.ciz();},er);},
+ dinle(D,db){const er=()=>{this.not='Para ve ban için Firebase kuralları henüz güncellenmemiş.';this.ciz();};D.onValue(D.ref(db,'y'),s=>{this.Y=s.val()||{};this.cizG();},er);D.onValue(D.ref(db,'duyuru'),s=>{this.dy=s.val();this.cizG();},er);D.onValue(D.ref(db,'sabit'),s=>{this.sb=s.val();this.cizG();},er);D.onValue(D.ref(db,'hediye'),s=>{this.H=s.val()||{};this.cizG();},er);},
  banli(id){const b=this.Y[id]?.b;return b&&(b.t===0||b.t>this.simdi())?b:null;},
  ad(q){return q.n&&q.n!==this.Y[q.id]?.a?q.n:'';},
  isim(q){return this.ad(q)||q.id.slice(0,5).toUpperCase();},
@@ -2763,7 +2763,8 @@ setInterval(()=>Etk.bak(),15000);setTimeout(()=>Etk.bak(),5000);
 // ── Admin paneli: Sunucular, Duyuru ve etkinlik, Para sekmeleri (Oyn ile aynı Google girişini kullanır)
 const HAZIR=['Yeni güncelleme geldi! Sayfayı yenile.','5 dakika sonra kısa bir bakım var.','Herkes Espark önünde toplansın!','Bu akşam 21.00 canlı buluşma!'],GEC={al(k){try{return JSON.parse(localStorage.getItem('esk26g_'+k)||'[]');}catch(e){return[];}},ek(k,v){const L=[v,...this.al(k).filter(x=>JSON.stringify(x.v)!==JSON.stringify(v.v))].slice(0,8);try{localStorage.setItem('esk26g_'+k,JSON.stringify(L));}catch(e){}}};
 Object.assign(Oyn,{G:null,O:{},Rt:{},Cz:{},ev:null,
- yeniDinle(){if(this.yd||!this.db)return;this.yd=1;const D=this.m[2],db=this.db,er=()=>{this.kur0=1;this.ciz();},al=(y,k)=>D.onValue(D.ref(db,y),s=>{this[k]=s.val()||{};if(k==='G'){this.gp={};for(const p in this.G)this.gp[this.G[p]?.i]=p;}this.ciz();},er);al('cokG','G');al('cok','O');al('rutbe','Rt');al('ceza','Cz');al('etkinlik','ev');},
+ cizG(){this.cg??=setTimeout(()=>{this.cg=null;Panel.bas?this.cizG():this.ciz();},1000);},
+ yeniDinle(){if(this.yd||!this.db)return;this.yd=1;const D=this.m[2],db=this.db,er=()=>{this.kur0=1;this.ciz();},al=(y,k)=>D.onValue(D.ref(db,y),s=>{this[k]=s.val()||{};if(k==='G'){this.gp={};for(const p in this.G)this.gp[this.G[p]?.i]=p;}this.cizG();},er);al('cokG','G');al('cok','O');al('rutbe','Rt');al('ceza','Cz');al('etkinlik','ev');},
  rdug(p,ad){const r=this.Rt[p]?.r||'';return`<div class="row">${Object.entries(RUT).map(([k,v])=>this.btn(`xr:${p}:${k}`,v[0],r===k?'on':'')).join('')}${r?this.btn(`xr:${p}:0`,'Rütbeyi al'):''}</div>`;},
  sun(){const t=this.simdi()-45000,ben=Cok.benId,A=[];for(let i=1;i<=Cok.N;i++)A.push(Object.values(this.O?.['o'+i]||{}).filter(u=>u&&u.z>t));const top=A.reduce((a,b)=>a+b.length,0),R=Object.entries(this.Rt).filter(([p])=>/^[0-9a-f]{16}$/.test(p));
   return`<h3>Sunucular</h3><p>${top} kişi çevrimiçi, ${A.filter(q=>q.length).length} sunucu dolu ya da kısmen dolu. ${Cok.N} sunucu, her biri ${Cok.S} kişilik.</p>${this.Rt[ben]?.r==='k'?'<p>Bu cihaz <b>Kurucu</b> olarak görünüyor.</p>':`<div class="row">${this.btn('xk','Bu cihazdaki beni Kurucu yap','ana')}</div><p>Her cihazında bir kez bas (telefon, bilgisayar).</p>`}
@@ -2880,7 +2881,7 @@ const Panel={G:[['Oyun',[['ben','Ben'],['arac','Araçlar'],['dunya','Dünya']]],
  // içerik değişmediyse dokunma: basılan düğme altından kaymasın
  yaz(h){const e=$('adI');if(h===this.son&&e.dataset.p===Admin.sek)return;const y=e.scrollTop;e.innerHTML=this.son=h;e.dataset.p=Admin.sek;e.scrollTop=y;e.querySelectorAll('[data-r]').forEach(i=>i.oninput=()=>{const v=+i.value;i.previousElementSibling.lastChild.textContent=v+i.dataset.b;Uc[i.dataset.r]=v;});},
  tazele(){if(Admin.acik&&/^(ben|arac|dunya|yak)$/.test(Admin.sek))Admin.ciz();},
- sek(s){Admin.sek=s;this.onay='';const e=$('adI');e.scrollTop=0;e.classList.remove('gir');void e.offsetWidth;e.classList.add('gir');Admin.ciz();$('adT').querySelector(`[data-s=${s}]`)?.scrollIntoView({block:'nearest',inline:'nearest'});},
+ sek(s){Admin.sek=s;this.onay='';const e=$('adI');e.scrollTop=0;e.classList.remove('gir');void e.offsetWidth;e.classList.add('gir');clearTimeout(this.gt);this.gt=setTimeout(()=>e.classList.remove('gir'),420);Admin.ciz();$('adT').querySelector(`[data-s=${s}]`)?.scrollIntoView({block:'nearest',inline:'nearest'});},
  ciz(s){const{B,sw,sl}=this,oy=Game.state==='play',P=Player;if(!oy&&s!=='yak')return this.yaz('<h3>Önce oyuna gir</h3><p>Bu sayfadaki düğmeler oyunun içindeyken çalışır.</p>');
   if(s==='ben')return this.yaz(`<h3>Hareket</h3>${sw('quc','Uçma',Uc.on,Tch.on?'Çubukla baktığın yöne git':'U tuşu da açar')}${sl('hz','Uçma hızı',Uc.hz,10,80,5,' m/s')}${sw('qdu','Duvarlardan geç',Uc.duvar,'Yalnızca uçarken')}${sl('yur','Yürüme hızı',Uc.yur,1,3,.5,'x')}${sl('zip','Zıplama gücü',Uc.zip,1,4,.5,'x')}<h3>Karakter</h3>${sw('god','Ölümsüzlük',Game.god)}<div class="row">${B('can','Can ve zırh doldur')}${B('para','+10.000 ₺')}${Game.way?B('gps','GPS işaretine git'):''}</div><h3>Polis</h3><div class="row">${[0,1,2,3,4,5].map(i=>B('p:'+i,i?'★'.repeat(i):'Temizle',Police.lvl===i&&i?'on':'')).join('')}</div>`);
   if(s==='arac')return this.yaz(`<h3>Aracım</h3>${sw('nos','Sınırsız nitro',Admin.nos)}<div class="row">${B('tamir','Aracı tamir et')}${B('sil','Çıkardığım araçları sil')}</div><h3>Araç çıkar</h3><div class="izg">${Object.keys(SPEC).map(t=>B('v:'+t,esc(SPEC[t].n))).join('')}</div>`);
@@ -2912,7 +2913,7 @@ Object.defineProperty(Admin,'eski',{get:()=>Game.state,set(){}});
 Object.assign(Admin,{sek:'ben',acik:false,
  ac(v=!this.acik){v=!!v;if(v===this.acik)return;const e=$('admin');clearTimeout(this.kt);if(!v){this.acik=false;e.contains(document.activeElement)&&document.activeElement.blur();e.classList.add('kap');this.kt=setTimeout(()=>e.classList.add('hide'),170);return;}
   if(Game.state==='load')return;if(Game.state==='pause')Game.pause(false);this.acik=true;Mouse.l=Mouse.r=0;document.exitPointerLock?.();e.classList.remove('hide','kap');Panel.son='';Panel.sek(this.sek);}});
-{const c0=Admin.ciz,t0=Admin.tik;Admin.ciz=function(){const s=this.sek;if(!/^(ben|arac|dunya|yak)$/.test(s)){$('adI').dataset.p='';Panel.son='';return c0.call(this);}$('admin').querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===s));Panel.ciz(s);};
+{const c0=Admin.ciz,t0=Admin.tik;Admin.ciz=function(){const s=this.sek;if(!/^(ben|arac|dunya|yak)$/.test(s)){Oyn.sonH=null;$('adI').dataset.p='';Panel.son='';return c0.call(this);}$('admin').querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===s));Panel.ciz(s);};
  Admin.tik=async function(a){const[k,q,w]=a.split(':');if(k[0]==='q'&&Panel.is(k,q,w)!==false)return;return t0.call(this,a);};}
 addEventListener('keydown',e=>{if(e.repeat||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||Game.state!=='play'||Cok.acik)return;if(e.code==='KeyU'&&Uc.hak())Uc.ac();else if(e.key===';'&&ADMIN){e.preventDefault();Admin.ac(true);document.exitPointerLock?.();$('adQ').focus();}});
 
