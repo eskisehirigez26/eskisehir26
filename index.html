@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="surum" content="20261228-1624">
+<meta name="surum" content="20261228-1628">
 <title>ESKİŞEHİR 26 — Açık Dünya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,900;1,900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
@@ -922,12 +922,12 @@ function updateLOD(p){const d=DT();for(const l of LOD){const r=l.r>10?(HF()?Math
 // ==== 03b-nitro.js
 // ───────── NİTRO: iki egzozdan çıkan mavi beyaz alev, ilk basışta halka ve parlama. Tek çizim; yalnızca basılıyken görünür ─────────
 const Nitro={m:null,g:0,on:0,
- kur(){const G=[];for(const r of[[.13,1],[.075,.72]]){const c=new THREE.CylinderGeometry(r[0],r[0]*.12,r[1],12,8,true);c.translate(0,-r[1]/2,0);c.rotateX(PI/2);const p=c.attributes.position,a=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){a[i*2]=sat(-p.getZ(i)/r[1]);a[i*2+1]=r[1]<1?1:0;}c.setAttribute('t',new THREE.BufferAttribute(a,2));G.push(c);}
+ kur(){const G=[];for(const r of[[.13,1],[.075,.72]]){const c=new THREE.CylinderGeometry(r[0],r[0]*.12,r[1],20,8,true);c.translate(0,-r[1]/2,0);c.rotateX(PI/2);const p=c.attributes.position,a=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){a[i*2]=sat(-p.getZ(i)/r[1]);a[i*2+1]=r[1]<1?1:0;}c.setAttribute('t',new THREE.BufferAttribute(a,2));G.push(c);}
   const P=[],N=[],T=[],I=[];for(const s of[-1,1])for(const c of G){const o=P.length/3,p=c.attributes.position,n=c.attributes.normal,t=c.attributes.t;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));T.push(t.getX(i),t.getY(i),s);}for(const i of c.index.array)I.push(i+o);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('t',new THREE.Float32BufferAttribute(T,3));g.setIndex(I);
   this.u={uTime:U.uTime,k:{value:0},w:{value:.5}};const m=this.m=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:this.u,
    vertexShader:'attribute vec3 t;uniform float uTime,k,w;varying vec2 q;varying float e;void main(){q=t.xy;vec3 p=position;float f=.86+.14*sin(uTime*71.+t.z*2.)+.08*sin(uTime*133.);p.z*=k*f*1.9;p.xy*=(.8+.5*k)*(1.+.12*sin(t.x*26.-uTime*60.));p.x+=t.z*w;vec4 v=modelViewMatrix*vec4(p,1.);e=abs(dot(normalize(normalMatrix*normal),normalize(-v.xyz)));gl_Position=projectionMatrix*v;}',
-   fragmentShader:'uniform float uTime,k;varying vec2 q;varying float e;void main(){float a=q.x;vec3 c=mix(vec3(.12,.75,4.6),vec3(1.5,.16,3.4),smoothstep(.25,.8,a));c=mix(c,vec3(4.,1.1,.3),smoothstep(.75,1.,a)*.7);c=mix(c,vec3(1.5,2.8,5.2),q.y*(1.-a));float d=.72+.5*pow(.5+.5*sin(a*30.-uTime*18.),3.);gl_FragColor=vec4(c*d*pow(1.-a,1.15)*smoothstep(.0,.75,e)*k,1.);}'}));m.frustumCulled=false;m.renderOrder=62;m.visible=false;scene.add(m);},
+   fragmentShader:'uniform float uTime,k;varying vec2 q;varying float e;void main(){float a=q.x;vec3 c=mix(vec3(.12,.75,4.6),vec3(1.5,.16,3.4),smoothstep(.25,.8,a));c=mix(c,vec3(4.,1.1,.3),smoothstep(.75,1.,a)*.7);c=mix(c,vec3(1.5,2.8,5.2),q.y*(1.-a));float d=.72+.5*pow(.5+.5*sin(a*30.-uTime*18.),3.);gl_FragColor=vec4(c*d*pow(max(0.,1.-a),1.15)*smoothstep(1.,.9,a)*smoothstep(.0,.75,e)*k,1.);}'}));m.frustumCulled=false;m.renderOrder=62;m.visible=false;scene.add(m);},
  up(v,n,dt){if(!this.m)this.kur();this.g=damp(this.g,n?1:0,n?14:9,dt);const m=this.m,g=this.g;m.visible=g>.03;if(!m.visible){this.on=0;return;}
   const s=Math.sin(v.yaw),c=Math.cos(v.yaw),L=v.S.L*.5-.02,W=v.S.W*.27,H=.3;v.g.updateMatrixWorld();m.position.set(0,H,-L).applyMatrix4(v.g.matrixWorld);m.quaternion.copy(v.g.quaternion);this.u.k.value=g;this.u.w.value=W;
   if(!n){this.on=0;return;}const X=v.x-s*L,Z=v.z-c*L,Y=v.y+H;
@@ -1314,7 +1314,7 @@ const Player={x:-250,y:0,z:300,yaw:0,sp:0,vy:0,hp:100,armor:0,sta:100,money:SAVE
  duzelt(v){v.fallen=0;v.lean=v.w=v.steer=v.vy=0;v.air=0;v.wheelie=0;v.pitch=v.roll=0;Sound.door();if(v.speed<3&&!(occ(v.x,v.z)&33)&&!Stad.ic&&!Police.lvl){const q=Traffic.nearRoad(v.x,v.z);if(Math.hypot(q.x-v.x,q.z-v.z)<90){v.x=q.x;v.z=q.z;v.yaw=q.yaw;v.vx=v.vz=0;v.gy=undefined;v.y=groundY(q.x,q.z);Cam.yaw=q.yaw;Cam.snap();}}UI.toast(v.S.bike?'Motor doğruldu':'Araç düzeltildi',2);},
  drive(dt){const v=this.veh,a=Game.locked||this.dead?{x:0,y:0}:axis();let y=a.y;if(Pad.b[7]>.05)y=Pad.b[7];if(Pad.b[6]>.05)y=-Pad.b[6];v.thr=y;v.hb=!Game.locked&&(Key.Space||Pad.b[0]>.5)?1:0;v.steer=damp(v.steer,a.x,a.x?(v.S.bike?6:5.2):9,dt);v.stop=0;
   if(v.S.bike){v.wheelie=damp(v.wheelie||0,(Key.ShiftLeft||Pad.b[5])&&v.vf>5&&y>0?.62:0,3,dt);if(v.wheelie>.4){this.whT=(this.whT||0)+dt;if(this.whT>1.5&&(this.whT%1)<dt)UI.toast('Ön kaldırma <b>'+this.whT.toFixed(0)+' sn</b>');}else this.whT=0;}
-  else{const n=(Key.ShiftLeft||Pad.b[5])&&(v.nos??=1)>0&&v.vf>6&&v.S.acc>7;v.boost=n?1.32:1;v.nos=clamp((v.nos??1)+(n?-.22:.05)*dt,0,1);this.ntr=n;}Nitro.up(v,!v.S.bike&&this.ntr,dt);
+  else{const n=(Key.ShiftLeft||Pad.b[5])&&(v.nos??=1)>0&&v.vf>6&&v.S.acc>7;v.boost=n?1.32:1;v.nos=clamp((v.nos??1)+(n?-.22:.05)*dt,0,1);this.ntr=n;}
   {const e=v.hp<=0?3:v.hp<=YANGIN?2:v.hp<=DUMAN?1:0;if(e>(v.uy||0)){if(e===1)UI.toast('Araç hasarlı, <b>duman çıkıyor</b>. Dikkatli sür!');else if(e===2)UI.toast('Araç <b>yanıyor</b>! Birazdan patlayacak, hemen in.');}v.uy=e;}
   this.x=v.x;this.y=v.y;this.z=v.z;this.yaw=v.yaw;this.sp=v.speed;const vf=Math.abs(v.vf),ng=v.S.bike?6:5,r=vf/v.S.vmax*ng;v.gear=v.vf<-.5?0:clamp(Math.ceil(r+.02),1,ng);const fr=v.air||v.hb&&v.thr>0?1:sat(r-(v.gear-1));v.rpm=damp(v.rpm,.16+(v.gear>1?.32+fr*.55:fr*.85),v.air?4:9,dt);
   if(Hit.has('KeyR')&&!Game.locked)this.duzelt(v);if(Hit.has('KeyH'))Sound.horn(v);if(v.t==='police'&&Hit.has('KeyG')){v.siren=v.siren?0:1;}
@@ -1740,7 +1740,7 @@ function simulate(dt){
  U.uTime.value+=dt;const P=Player;if(dt>0){
  P.update(dt);const n=Math.max(1,Math.ceil(dt/.0125)),h=dt/n;
  if(!Interior.active){Traffic.update(dt);if(Game.racers&&Game.raceAI)Game.raceAI(dt);Police.update(dt);for(let i=0;i<n;i++)if(P.veh)P.veh.step(h);
-  for(const v of VEH){if(v===P.veh||v.net||v.rail||v.cop||v.racer||v.bump>0)continue;if(v.speed>.05||v.air||v.w){v.thr=0;v.step(dt);if(v.speed<.25){v.vx=v.vz=0;v.w=0;}}}vehPairs();for(const v of VEH.slice())v.sync(dt);Peds.update(dt);Tram.update(dt);Nehir.up(dt);Air.update(dt);Stad.up(dt);Espark.up(dt);Fire.up(dt);Guncel.up();{const o=Izle.q||P;Parked.up(o.x,o.z);}World.updateSignals();}
+  for(const v of VEH){if(v===P.veh||v.net||v.rail||v.cop||v.racer||v.bump>0)continue;if(v.speed>.05||v.air||v.w){v.thr=0;v.step(dt);if(v.speed<.25){v.vx=v.vz=0;v.w=0;}}}vehPairs();for(const v of VEH.slice())v.sync(dt);if(P.veh)Nitro.up(P.veh,!P.veh.S.bike&&P.ntr,dt);Peds.update(dt);Tram.update(dt);Nehir.up(dt);Air.update(dt);Stad.up(dt);Espark.up(dt);Fire.up(dt);Guncel.up();{const o=Izle.q||P;Parked.up(o.x,o.z);}World.updateSignals();}
  if(P.veh){P.x=P.veh.x;P.z=P.veh.z;P.y=P.veh.y;}Bolge.kontrol();Admin.up();Kaza.up(dt);}}
 let last=performance.now(),acc=0,slowF=0,ftA=16,mt=0,at=0,rtT=0;const camV=V3(),camP=V3();
 let kare=0;function frame(now){requestAnimationFrame(frame);const kp=SAVE.fps|0;if(kp){if(now<kare-3)return;kare=Math.max(kare+1000/kp,now);}let rdt=(now-last)/1000;last=now;Game.step(Math.min(LITE?.14:.1,rdt));
